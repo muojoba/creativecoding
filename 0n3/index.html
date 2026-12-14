@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+    <body>
+        <!--Basic convas config-->
+        <canvas width="800" height="800"></canvas>
+        <script>
+            let canvas = document.querySelector("canvas");
+            let context = canvas.getContext("2d");
+
+            // Variable Declarations
+            let x = 150,
+                y = 150;
+            let w = 70,
+                h = 70;
+
+            <!----Canvas methods--->
+            // context.fillStyle = "black";
+            // context.lineWidth = 2;
+            // context.beginPath();
+            // context.rect(x, y, w, h);
+            // context.stroke();
+
+            // context.beginPath();
+            // context.arc(x + 50, y + 50, 40, 0, Math.PI * 2);
+            // context.stroke();
+
+            // coding example using conditionals
+            for (let i = 0; i < 5; i++) {
+                for (let j = 0; j < 5; j++) {
+                    let gap = 50;
+                    x = 150 + (w + gap) * i;
+                    y = 150 + (h + gap) * j;
+
+                    context.fillStyle = "black";
+                    context.lineWidth = 3;
+                    context.beginPath();
+                    context.rect(x, y, w, h);
+                    context.stroke();
+
+                    if (i > 0 && i < 4) {
+                        context.fillStyle = "black";
+                        context.lineWidth = 3;
+                        context.beginPath();
+                        context.rect(x +w*0.5, y+h*0.5, w-30, h-30);
+                        context.stroke();
+                    }
+                }
+
+
+            }
+        </script>
+    </body>
+</html>
