@@ -1,38 +1,26 @@
-const canvasSketch = require('canvas-sketch');
+const canvasSketch = require("canvas-sketch");
 
 const settings = {
-  dimensions: [ 2048, 2048 ]
+  dimensions: [600, 600],
 };
 
 const sketch = () => {
   return ({ context, width, height }) => {
-    context.fillStyle = 'white';
+    context.fillStyle = "white";
     context.fillRect(0, 0, width, height);
 
+    let x = 100 + gap;
+    let y = 100 + gap;
+    let w = 100;
+    let h = 100;
+    context.beginPath();
+    context.fillRect(100, 100, 100, 100);
+    context.stroke();
 
     for (let i = 0; i < 5; i++) {
-        for (let j = 0; j < 5; j++) {
-            let gap = 50;
-            x = 150 + (w + gap) * i;
-            y = 150 + (h + gap) * j;
-
-            context.fillStyle = "black";
-            context.lineWidth = 3;
-            context.beginPath();
-            context.rect(x, y, w, h);
-            context.stroke();
-
-            if (i > 0 && i < 4) {
-                context.fillStyle = "black";
-                context.lineWidth = 3;
-                context.beginPath();
-                context.rect(x +w*0.5, y+h*0.5, w-30, h-30);
-                context.stroke();
-            }
-        }
+      for (letj = 0; j < 5; j++) {}
     }
   };
 };
-
 
 canvasSketch(sketch, settings);

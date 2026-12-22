@@ -1,0 +1,171 @@
+import React, { useState } from 'react';
+import { Sparkles, Compass, Layers, ArrowUpRight, Play, Check } from 'lucide-react';
+
+interface FeatureCard {
+  id: string;
+  title: string;
+  tag: string;
+  description: string;
+  containerStyle: string;
+  shapeClass: string;
+}
+
+const FEATURES: FeatureCard[] = [
+  {
+    id: 'motion',
+    title: 'Spring Physics',
+    tag: 'Motion',
+    description: 'Fluid, responsive transitions that react naturally to user velocity and touch.',
+    containerStyle: 'bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)]',
+    shapeClass: 'rounded-[32px] rounded-tr-[64px]', // Asymmetric expressive silhouette
+  },
+  {
+    id: 'color',
+    title: 'Dynamic Tonal Roles',
+    tag: 'Color',
+    description: 'High-chroma accents balanced against calm, layered surface containers.',
+    containerStyle: 'bg-[var(--md-sys-color-tertiary-container)] text-[var(--md-sys-color-on-tertiary-container)]',
+    shapeClass: 'rounded-[32px]',
+  },
+  {
+    id: 'shape',
+    title: 'Morphing Geometry',
+    tag: 'Shape',
+    description: 'Containers smoothly transition between pills, squircles, and scalloped badges.',
+    containerStyle: 'bg-[var(--md-sys-color-secondary-container)] text-[var(--md-sys-color-on-secondary-container)]',
+    shapeClass: 'rounded-[32px] rounded-bl-[64px]',
+  },
+];
+
+export function App() {
+  const [activeTab, setActiveTab] = useState<'explore' | 'components' | 'tokens'>('explore');
+  const [isSubscribed, setIsSubscribed] = useState(false);
+
+  return (
+    <div className="min-h-screen pb-28 px-4 sm:px-8 max-w-6xl mx-auto">
+      {/* Top App Header */}
+      <header className="pt-8 pb-6 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <div className="w-11 h-11 rounded-2xl bg-[var(--md-sys-color-primary)] text-[var(--md-sys-color-on-primary)] flex items-center justify-center shadow-sm">
+            <Sparkles className="w-6 h-6" />
+          </div>
+          <span className="font-bold text-xl tracking-tight">M3 Expressive</span>
+        </div>
+
+        {/* Expressive Split / Morphing Action Button */}
+        <button
+          onClick={() => setIsSubscribed(!isSubscribed)}
+          className={`m3-expressive-btn px-6 py-3 font-semibold text-sm flex items-center gap-2 cursor-pointer ${
+            isSubscribed
+              ? 'rounded-2xl bg-[var(--md-sys-color-secondary-container)] text-[var(--md-sys-color-on-secondary-container)]'
+              : 'rounded-full bg-[var(--md-sys-color-primary)] text-[var(--md-sys-color-on-primary)]'
+          }`}
+        >
+          {isSubscribed ? (
+            <>
+              <Check className="w-4 h-4" />
+              <span>Theme Applied</span>
+            </>
+          ) : (
+            <span>Apply Dynamic Theme</span>
+          )}
+        </button>
+      </header>
+
+      {/* Hero Section */}
+      <main className="mt-4 space-y-8">
+        <section className="bg-[var(--md-sys-color-surface-container)] rounded-[40px] p-8 sm:p-14 relative overflow-hidden">
+          <div className="max-w-2xl space-y-6 relative z-10">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[var(--md-sys-color-tertiary-container)] text-[var(--md-sys-color-on-tertiary-container)]">
+              Material Design 3
+            </span>
+
+            <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08]">
+              Interfaces built with emotion & tactile motion.
+            </h1>
+
+            <p className="text-lg text-[var(--md-sys-color-on-surface-variant)] leading-relaxed">
+              Material 3 Expressive pairs bold typography with spring-driven micro-interactions and
+              varied container shapes to guide focus naturally.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <button className="m3-expressive-btn rounded-full bg-[var(--md-sys-color-primary)] text-[var(--md-sys-color-on-primary)] px-8 py-4 font-semibold flex items-center gap-2 cursor-pointer">
+                <Play className="w-4 h-4 fill-current" />
+                <span>Start Building</span>
+              </button>
+
+              <button className="m3-expressive-btn rounded-full bg-[var(--md-sys-color-surface-container-low)] border border-[var(--md-sys-color-outline-variant)] px-7 py-4 font-semibold flex items-center gap-2 cursor-pointer">
+                <span>View Design Specs</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Decorative Expressive Geometric Accent */}
+          <div
+            aria-hidden="true"
+            className="hidden lg:block absolute -right-12 -bottom-12 w-80 h-80 rounded-[80px] rotate-12 bg-[var(--md-sys-color-primary-container)] opacity-80"
+          />
+        </section>
+
+        {/* Bento Feature Grid */}
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {FEATURES.map((item) => (
+            <article
+              key={item.id}
+              className={`${item.containerStyle} ${item.shapeClass} p-8 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1`}
+            >
+              <div className="space-y-4">
+                <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-white/60 backdrop-blur-xs">
+                  {item.tag}
+                </span>
+                <h2 className="text-2xl font-bold tracking-tight">{item.title}</h2>
+                <p className="text-sm opacity-90 leading-relaxed">{item.description}</p>
+              </div>
+
+              <div className="pt-8 flex justify-end">
+                <button
+                  aria-label={`Explore ${item.title}`}
+                  className="m3-expressive-btn w-12 h-12 rounded-full bg-white/80 flex items-center justify-center cursor-pointer"
+                >
+                  <ArrowUpRight className="w-5 h-5" />
+                </button>
+              </div>
+            </article>
+          ))}
+        </section>
+      </main>
+
+      {/* M3 Expressive Floating Navigation Toolbar */}
+      <nav
+        aria-label="Primary Navigation"
+        className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[var(--md-sys-color-surface-container-high)]/90 backdrop-blur-md border border-[var(--md-sys-color-outline-variant)]/50 p-2 rounded-full shadow-lg flex items-center gap-1"
+      >
+        {[
+          { id: 'explore', label: 'Explore', icon: Compass },
+          { id: 'components', label: 'Components', icon: Layers },
+          { id: 'tokens', label: 'Tokens', icon: Sparkles },
+        ].map(({ id, label, icon: Icon }) => {
+          const active = activeTab === id;
+          return (
+            <button
+              key={id}
+              onClick={() => setActiveTab(id as typeof activeTab)}
+              className={`m3-expressive-btn px-5 py-3 rounded-full flex items-center gap-2 text-sm font-semibold cursor-pointer ${
+                active
+                  ? 'bg-[var(--md-sys-color-primary)] text-[var(--md-sys-color-on-primary)]'
+                  : 'text-[var(--md-sys-color-on-surface-variant)] hover:bg-black/5'
+              }`}
+            >
+              <Icon className="w-4 h-4" />
+              {active && <span>{label}</span>}
+            </button>
+          );
+        })}
+      </nav>
+    </div>
+  );
+}
+
+export default App;
